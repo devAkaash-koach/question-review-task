@@ -1,0 +1,22 @@
+<article class="row">
+  @if (editing()) {
+    <div class="editor">
+      <label [for]="'question-text-' + question().id">Question text</label>
+      <textarea
+        #textBox
+        rows="3"
+        [id]="'question-text-' + question().id"
+        [value]="draft()"
+        (input)="draft.set(textBox.value)"
+      ></textarea>
+      <p class="hint">{{ draft().length }} characters</p>
+      <div class="actions">
+        <button type="button" class="primary" (click)="save()">Save</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </div>
+  } @else {
+    <p class="text">{{ question().text }}</p>
+    <button type="button" (click)="startEdit()">Edit</button>
+  }
+</article>

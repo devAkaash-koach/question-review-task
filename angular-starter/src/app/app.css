@@ -1,0 +1,41 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tabs button[aria-pressed='true'] {
+  background: #1f2937;
+  border-color: #1f2937;
+  color: #fff;
+}
+
+.search {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.status {
+  margin: 0;
+  color: #4b5563;
+}
+
+.question-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  color: #4b5563;
+}

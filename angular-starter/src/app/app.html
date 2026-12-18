@@ -1,0 +1,39 @@
+<header class="page-header">
+  <h1>Question review</h1>
+  <nav class="tabs" aria-label="Exercise parts">
+    <button type="button" [attr.aria-pressed]="view() === 'review'" (click)="view.set('review')">Parts 1 and 2</button>
+    <button type="button" [attr.aria-pressed]="view() === 'part3'" (click)="view.set('part3')">Part 3</button>
+  </nav>
+</header>
+
+<main>
+  @if (view() === 'review') {
+    <div class="search">
+      <label for="search">Search questions</label>
+      <input id="search" type="search" #searchBox [value]="term()" (input)="search(searchBox.value)" />
+      @if (loading()) {
+        <p class="status" role="status">Loading…</p>
+      }
+    </div>
+
+    <ul class="question-list">
+      @for (question of questions(); track question.id) {
+        <li>
+          <app-question-row
+            [question]="question"
+            [editing]="editingId() === question.id"
+            (edit)="editingId.set(question.id)"
+            (cancelEdit)="editingId.set(null)"
+            (saved)="onSaved($event)"
+          />
+        </li>
+      } @empty {
+        @if (!loading()) {
+          <li class="empty">No questions found</li>
+        }
+      }
+    </ul>
+  } @else {
+    <app-question-filter [questions]="part3Questions" />
+  }
+</main>
